@@ -9,6 +9,7 @@ import logo from './logo.png';
 import { LOCAL_STORAGE_KEY_API_KEY, DEFAULT_MODEL_ID, RESOLUTION_GROUPS, DEFAULT_RESOLUTION, AVAILABLE_MODELS, PROMPT_SUGGESTIONS, SYSTEM_PROMPT_PRESETS, DEFAULT_SYSTEM_PROMPT, DEFAULT_TEMPERATURE, DEFAULT_TOP_P, LOCAL_STORAGE_KEY_HISTORY } from './constants';
 import { GeneratedImage } from './types';
 import { translations, getSystemLanguage, Language } from './i18n';
+import { ImagePreviewModal } from './components/ImagePreviewModal';
 
 // --- Solarpunk UI Components ---
 
@@ -99,6 +100,13 @@ export default function App() {
   const [currentImage, setCurrentImage] = useState<GeneratedImage | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<GeneratedImage[]>([]);
+  const [viewingImage, setViewingImage] = useState<GeneratedImage | null>(null);
+
+  const handleGenerateAgain = (promptText: string) => {
+    setPrompt(promptText);
+    setViewingImage(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const [chatPrompt, setChatPrompt] = useState('');
   const [chatAnswer, setChatAnswer] = useState<string>('');
@@ -881,7 +889,7 @@ export default function App() {
                      {history.map((img, idx) => (
                          <div 
                             key={img.id || idx} // Use id for key if available, fallback to index
-                            onClick={() => setCurrentImage(img)}
+                            onClick={() => setViewingImage(img)}
                             className={`
                                 relative cursor-pointer group rounded-3xl overflow-hidden shadow-lg border-4 transition-all duration-300 w-48 h-48 flex-shrink-0
                                 ${img.status === 'pending' ? 'border-emerald-100 bg-emerald-50' : 'border-white hover:-translate-y-2 shadow-emerald-900/5'}
@@ -931,6 +939,13 @@ export default function App() {
       <footer className="w-full text-center py-8 text-emerald-800/40 text-sm font-serif italic">
           <p>{t.footer}</p>
       </footer>
+
+      <ImagePreviewModal 
+        image={viewingImage}
+        isOpen={!!viewingImage}
+        onClose={() => setViewingImage(null)}
+        onGenerateAgain={handleGenerateAgain}
+      />
 
     </div>
   );

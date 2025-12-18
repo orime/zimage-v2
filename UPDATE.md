@@ -233,7 +233,7 @@
     *   支持中英双语显示 (获取Key -> 输入提示词 -> 选择模型 -> 生成 -> 下载)。
     *   优化了步骤展示的 UI，使用数字徽章和简洁的文字引导用户。
 2.  **底部版权更新**：
-    *   更新了页脚 (Footer) 文本，添加了开发者署名 "Developed by Jarvis" / "由Jarvis开发"。
+    *   更新了页脚 (Footer) 文本，添加了开发者署名 "Developed by Orime" / "由 Orime 开发"。
     *   保持了原有的 "Powered by ModelScope & Z-Image-Turbo" 鸣谢。
 
 ## 项目编译与样式构建修复

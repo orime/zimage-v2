@@ -68,3 +68,4 @@ https://api-inference.modelscope.cn/v1/images/generations
 
 
 
+
